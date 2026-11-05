@@ -6,26 +6,16 @@ import {
   FaInstagram,
   FaTwitter,
   FaYoutube,
+  FaWhatsapp,
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
 } from "react-icons/fa";
-import {
-  ShieldCheck,
-  Truck,
-  Heart,
-  Send,
-  ChevronRight,
-  Sun,
-  Moon,
-  Sparkles,
-  Award,
-} from "lucide-react";
 import { showToast } from "../utils/showToast.jsx";
 import logo from "../assets/Images/AppLogo.png";
 
 const Footer = () => {
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const isDark = theme === "dark";
 
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -41,144 +31,53 @@ const Footer = () => {
       showToast("Please enter a valid email", "error");
       return;
     }
-    showToast("🎉 Thank you! ₹150 coupon sent to your inbox.", "success");
+    showToast("Thank you! ₹150 coupon sent to your inbox.", "success");
     setNewsletterEmail("");
   };
 
   return (
     <footer
-      className={`relative overflow-hidden transition-colors duration-300 ${
+      className={`transition-colors duration-300 ${
         isDark
-          ? "bg-[#0c0c10] text-neutral-300 border-t border-neutral-800/80"
-          : "bg-gradient-to-b from-neutral-50 via-white to-neutral-100 text-neutral-700 border-t border-neutral-200"
+          ? "bg-[#09090d] text-neutral-300 border-t border-neutral-800"
+          : "bg-neutral-50 text-neutral-700 border-t border-neutral-200"
       }`}
     >
-      {/* Background Ambient Glows */}
-      <div className="absolute -top-32 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-20 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Top Value Propositions Strip */}
-      <div
-        className={`border-b ${
-          isDark
-            ? "border-neutral-800/80 bg-[#121217]/60"
-            : "border-neutral-200/80 bg-white/70"
-        } backdrop-blur-sm`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center sm:text-left">
-            <div className="flex items-center justify-center sm:justify-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
-                <Truck size={20} />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
-                  Fast Delivery
-                </h4>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Hot & fresh in 25–35 min
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center sm:justify-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-                <ShieldCheck size={20} />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
-                  100% Hygienic
-                </h4>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  FSSAI certified kitchen
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center sm:justify-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
-                <Award size={20} />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
-                  Master Chefs
-                </h4>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Authentic secret recipes
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center sm:justify-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
-                <Sparkles size={20} />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
-                  Best Flavours
-                </h4>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Pure spices & fresh desi ghee
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Main 4-Column Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          
           {/* Column 1: Brand & Bio (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5 group">
+            <Link to="/" className="inline-flex items-center gap-2.5">
               <img
                 src={logo}
                 alt="Yumigo Logo"
-                className="w-9 h-9 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
+                className="w-14 h-14 object-contain"
               />
-              <span className="text-2xl font-black tracking-tight text-neutral-900 dark:text-white">
+              <span className="text-xl font-bold tracking-tight text-neutral-900 dark:text-white">
                 Yumi<span className="text-orange-500">go</span>
               </span>
             </Link>
 
-            <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 pr-2">
-              Slow-cooked handi biryanis, wood-fired desi pizzas, and authentic
-              street-style dishes prepared live in our certified kitchen and
+            <p className="text-xs sm:text-sm leading-relaxed text-neutral-500 dark:text-neutral-400 pr-2">
+              Authentic dum biryanis, stone-baked desi pizzas, and kitchen-fresh
+              dishes prepared with real whole spices and slow-fire cooking,
               delivered piping hot to your doorstep.
             </p>
 
-            {/* Social Icons */}
-            <div className="pt-2">
-              <span className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider block mb-2.5">
-                Connect With Us
+            {/* Social Links */}
+            <div className="pt-1">
+              <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider block mb-2.5">
+                Follow Us
               </span>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 {[
-                  {
-                    icon: FaInstagram,
-                    href: "https://instagram.com",
-                    label: "Instagram",
-                    color: "hover:text-pink-500 hover:border-pink-500/40",
-                  },
-                  {
-                    icon: FaFacebookF,
-                    href: "https://facebook.com",
-                    label: "Facebook",
-                    color: "hover:text-blue-500 hover:border-blue-500/40",
-                  },
-                  {
-                    icon: FaTwitter,
-                    href: "https://twitter.com",
-                    label: "Twitter",
-                    color: "hover:text-sky-400 hover:border-sky-400/40",
-                  },
-                  {
-                    icon: FaYoutube,
-                    href: "https://youtube.com",
-                    label: "YouTube",
-                    color: "hover:text-red-500 hover:border-red-500/40",
-                  },
+                  { icon: FaInstagram, href: "https://instagram.com", label: "Instagram" },
+                  { icon: FaFacebookF, href: "https://facebook.com", label: "Facebook" },
+                  { icon: FaTwitter, href: "https://twitter.com", label: "Twitter" },
+                  { icon: FaYoutube, href: "https://youtube.com", label: "YouTube" },
+                  { icon: FaWhatsapp, href: "https://wa.me/919137580969?text=Hi%20Yumigo!", label: "WhatsApp" },
                 ].map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -188,13 +87,9 @@ const Footer = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={item.label}
-                      className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm ${
-                        isDark
-                          ? "bg-[#17171d] border-neutral-800 text-neutral-300 hover:bg-[#1f1f27]"
-                          : "bg-white border-neutral-200 text-neutral-600 hover:bg-neutral-50"
-                      } ${item.color}`}
+                      className="w-8 h-8 rounded-lg flex items-center justify-center text-neutral-500 dark:text-neutral-400 bg-neutral-200/60 dark:bg-neutral-800/80 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-600 dark:hover:text-white transition-colors duration-200"
                     >
-                      <Icon size={14} />
+                      <Icon size={13} />
                     </a>
                   );
                 })}
@@ -202,30 +97,26 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Column 2: Explore Menu & Categories (2.5 cols) */}
+          {/* Column 2: Explore Menu (2.5 cols) */}
           <div className="lg:col-span-2 space-y-3.5">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
               Menu Picks
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-sm">
               {[
-                { name: "Royal Biryani", to: "/menu?category=Biryani" },
+                { name: "Royal Dum Biryani", to: "/menu?category=Biryani" },
                 { name: "Desi Pizzas", to: "/menu?category=Pizza" },
                 { name: "Street Burgers", to: "/menu?category=Burger" },
                 { name: "Indo-Chinese", to: "/menu?category=Chinese" },
                 { name: "Tandoori Chicken", to: "/menu?category=Chicken" },
-                { name: "Explore All Dishes", to: "/menu" },
+                { name: "All Dishes", to: "/menu" },
               ].map((item, idx) => (
                 <li key={idx}>
                   <Link
                     to={item.to}
-                    className="inline-flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors group"
+                    className="text-neutral-500 dark:text-neutral-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors"
                   >
-                    <ChevronRight
-                      size={13}
-                      className="text-neutral-400 group-hover:translate-x-0.5 transition-transform"
-                    />
-                    <span>{item.name}</span>
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -234,13 +125,13 @@ const Footer = () => {
 
           {/* Column 3: Quick Navigation (2.5 cols) */}
           <div className="lg:col-span-2 space-y-3.5">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
               Quick Links
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-sm">
               {[
                 { name: "Home", to: "/" },
-                { name: "Book A Table", to: "/book-table" },
+                { name: "Book a Table", to: "/book-table" },
                 { name: "My Wishlist", to: "/wishlist" },
                 { name: "Cart & Checkout", to: "/cart" },
                 { name: "Track My Order", to: "/dashboard" },
@@ -249,13 +140,9 @@ const Footer = () => {
                 <li key={idx}>
                   <Link
                     to={item.to}
-                    className="inline-flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors group"
+                    className="text-neutral-500 dark:text-neutral-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors"
                   >
-                    <ChevronRight
-                      size={13}
-                      className="text-neutral-400 group-hover:translate-x-0.5 transition-transform"
-                    />
-                    <span>{item.name}</span>
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -265,12 +152,11 @@ const Footer = () => {
           {/* Column 4: Newsletter & Contact (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
                 Get ₹150 Off Your Order
               </h3>
               <p className="mt-1.5 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                Join our VIP dining club for exclusive chef specials, festival
-                discounts, and instant coupon codes.
+                Join our dining club for chef specials, seasonal discounts, and coupon drops.
               </p>
             </div>
 
@@ -282,48 +168,56 @@ const Footer = () => {
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className={`w-full px-3.5 py-2.5 text-xs rounded-xl border transition-all focus:outline-none focus:ring-2 focus:ring-orange-500/30 ${
-                    isDark
-                      ? "bg-[#16161d] border-neutral-800 text-white placeholder-neutral-500 focus:border-orange-500"
-                      : "bg-white border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-orange-500"
-                  }`}
+                  className="w-full h-9 px-3.5 text-xs rounded-lg border transition-colors focus:outline-none focus:border-orange-500 bg-white dark:bg-neutral-850 border-neutral-300 dark:border-neutral-700/80 text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500"
                 />
                 <button
                   type="submit"
                   aria-label="Subscribe to newsletter"
-                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-semibold shrink-0 shadow-md hover:shadow-orange-500/20 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="h-9 px-4 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold shrink-0 transition-colors cursor-pointer"
                 >
-                  <Send size={13} />
-                  <span>Join</span>
+                  Join
                 </button>
               </div>
             </form>
 
             {/* Direct Contact Info */}
-            <div className="pt-2 border-t border-neutral-200/80 dark:border-neutral-800/80 space-y-2 text-xs">
-              <div className="flex items-center gap-2.5 text-neutral-600 dark:text-neutral-400">
-                <FaPhoneAlt className="text-orange-500 shrink-0" size={12} />
+            <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800/80 space-y-2 text-xs text-neutral-500 dark:text-neutral-400">
+              <div className="flex items-center gap-2.5">
+                <FaPhoneAlt className="text-orange-500 shrink-0 text-[11px]" />
                 <a
-                  href="tel:+911234567890"
+                  href="tel:+919137580969"
                   className="hover:text-orange-500 transition-colors font-medium"
                 >
-                  +91 12345 67890
+                  +91 91375 80969
                 </a>
-                <span className="text-neutral-400">• 10 AM - 11 PM</span>
+                <span className="text-neutral-400 dark:text-neutral-600">• 10 AM – 11 PM</span>
               </div>
 
-              <div className="flex items-center gap-2.5 text-neutral-600 dark:text-neutral-400">
-                <FaEnvelope className="text-orange-500 shrink-0" size={12} />
+              <div className="flex items-center gap-2.5">
+                <FaWhatsapp className="text-[#25D366] shrink-0 text-sm" />
+                <a
+                  href="https://wa.me/919137580969?text=Hi%20Yumigo!%20I%20have%20a%20question%20about%20an%20order."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline flex items-center gap-1.5"
+                >
+                  <span>Chat on WhatsApp</span>
+                  <span className="text-[10px] font-normal text-neutral-400">(Instant support)</span>
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <FaEnvelope className="text-orange-500 shrink-0 text-[11px]" />
                 <a
                   href="mailto:support@yumigo.com"
-                  className="hover:text-orange-500 transition-colors font-medium"
+                  className="hover:text-orange-500 transition-colors"
                 >
                   support@yumigo.com
                 </a>
               </div>
 
-              <div className="flex items-start gap-2.5 text-neutral-600 dark:text-neutral-400">
-                <FaMapMarkerAlt className="text-orange-500 shrink-0 mt-0.5" size={12} />
+              <div className="flex items-start gap-2.5">
+                <FaMapMarkerAlt className="text-orange-500 shrink-0 mt-0.5 text-[11px]" />
                 <span>123 Food Street, Bandra West, Mumbai, India</span>
               </div>
             </div>
@@ -331,44 +225,23 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom Bar: Copyright, Legal Links & Theme Toggle */}
-      <div
-        className={`border-t py-5 px-4 sm:px-6 lg:px-8 ${
-          isDark
-            ? "border-neutral-800/80 bg-[#09090d]"
-            : "border-neutral-200 bg-neutral-100/60"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
-          {/* Left: Copyright */}
-          <div className="flex items-center gap-1.5 flex-wrap justify-center sm:justify-start">
-            <span>© {new Date().getFullYear()}</span>
-            <span className="font-bold text-neutral-800 dark:text-white">
-              Yumigo
-            </span>
-            <span>• Handcrafted with</span>
-            <Heart size={12} className="fill-red-500 text-red-500 inline mx-0.5" />
-            <span>for food lovers</span>
-            <span className="text-neutral-400 ml-1">
-              (v{typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.0"})
-            </span>
+      {/* Bottom Bar: Copyright & Legal */}
+      <div className="border-t border-neutral-200 dark:border-neutral-800/80 py-5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+          <div>
+            © {new Date().getFullYear()} Yumigo. All rights reserved.
           </div>
 
-          
-
-          {/* Right: Legal & Policy links */}
-          <div className="flex items-center gap-4">
-            <span className="hover:text-orange-500 transition-colors cursor-pointer">
+          <div className="flex items-center gap-5">
+            <span className="hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors cursor-pointer">
               Terms of Service
             </span>
-            <span>•</span>
-            <span className="hover:text-orange-500 transition-colors cursor-pointer">
+            <span className="hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors cursor-pointer">
               Privacy Policy
             </span>
-            <span>•</span>
             <a
               href="mailto:support@yumigo.com"
-              className="hover:text-orange-500 transition-colors"
+              className="hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors"
             >
               Contact
             </a>

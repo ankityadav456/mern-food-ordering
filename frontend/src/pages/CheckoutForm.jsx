@@ -184,7 +184,7 @@ const CheckoutForm = () => {
           deliveryAddress: selectedAddress,
         });
 
-        clearCart();
+        clearCart(false);
         setClientSecret(null);
         showToast("Order placed successfully!", "success");
         navigate("/order-success", {

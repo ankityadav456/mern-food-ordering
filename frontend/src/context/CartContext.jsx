@@ -165,13 +165,17 @@ export const CartProvider = ({ children }) => {
   /* ===============================
      CLEAR CART
   =============================== */
-  const clearCart = useCallback(async () => {
+  const clearCart = useCallback(async (showMessage = true) => {
     try {
       await axios.delete("/cart");
       setCartItems([]);
-      showToast("Cart cleared", "success");
+      if (showMessage) {
+        showToast("Cart cleared", "success");
+      }
     } catch {
-      showToast("Failed to clear cart", "error");
+      if (showMessage) {
+        showToast("Failed to clear cart", "error");
+      }
     }
   }, []);
 

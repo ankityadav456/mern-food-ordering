@@ -186,7 +186,7 @@ const MenuPage = () => {
   const handleIncrease = async (item) => {
     setLoadingAction(true);
     const currentQty = getItemQuantity(item._id);
-    await updateItemQuantity(item._id, currentQty + 1);
+    await updateItemQuantity(item._id, currentQty + 1, false);
     showToast(`${item.name} added`, "success");
     setLoadingAction(false);
   };
@@ -217,7 +217,7 @@ const MenuPage = () => {
 
   return (
     <div
-      className={`min-h-screen pb-16 px-4 sm:px-6 lg:px-8 transition-colors ${
+      className={`min-h-screen pb-16 transition-colors ${
         isDark ? "bg-[#0f0f11] text-white" : "bg-[#f8f9fa] text-gray-900"
       }`}
     >

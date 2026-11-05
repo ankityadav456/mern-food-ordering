@@ -508,19 +508,19 @@ export default function FoodDetailPage() {
                   className={`flex-1 py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer active:scale-95 ${
                     addedAnimation
                       ? "bg-emerald-600 shadow-emerald-500/25"
-                      : "bg-gradient-to-r from-orange-600 to-amber-600 hover:shadow-orange-500/30 hover:brightness-105"
+                      : "bg-orange-600 hover:bg-orange-700"
                   }`}
                 >
                   {addedAnimation ? (
                     <>
                       <Check className="w-4 h-4 animate-bounce" />
-                      <span>Added to Order!</span>
+                      <span>Added to Cart!</span>
                     </>
                   ) : (
                     <>
                       <ShoppingBag className="w-4 h-4" />
                       <span>
-                        {inCartQuantity > 0 ? "Add More to Order" : `Add to Order • ₹${foodItem.price * quantity}`}
+                        {inCartQuantity > 0 ? "Add More to Cart" : `Add to Cart • ₹${foodItem.price * quantity}`}
                       </span>
                     </>
                   )}

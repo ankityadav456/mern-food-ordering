@@ -128,9 +128,8 @@ const ProfilePage = () => {
       const response = await deleteAvatar();
       const newAvatarUrl = `${backendUrl}${response}`;
       setAvatarPreview(newAvatarUrl);
-      showToast("Avatar removed", "info");
     } catch (error) {
-      showToast("Failed to remove avatar", "error");
+      console.error("Failed to remove avatar:", error);
     } finally {
       setIsUploadingAvatar(false);
     }
@@ -262,15 +261,15 @@ const ProfilePage = () => {
                   : "bg-white border-gray-200 shadow-sm"
               }`}
             >
-              <div className="relative group mb-4">
+              <div className="relative group mb-4 shrink-0">
                 {avatarPreview ? (
                   <img
                     src={avatarPreview}
                     alt={user?.name || "Avatar"}
-                    className="w-28 h-28 rounded-full object-cover ring-4 ring-primary-light/30 dark:ring-primary-dark/30 shadow-md"
+                    className="w-28 h-28 rounded-full object-cover shrink-0 aspect-square ring-4 ring-primary-light/30 dark:ring-primary-dark/30 shadow-md"
                   />
                 ) : (
-                  <div className="w-28 h-28 rounded-full bg-primary-light/10 text-primary-light dark:bg-primary-dark/15 dark:text-primary-dark flex items-center justify-center font-bold text-4xl ring-4 ring-primary-light/20">
+                  <div className="w-28 h-28 rounded-full shrink-0 aspect-square bg-primary-light/10 text-primary-light dark:bg-primary-dark/15 dark:text-primary-dark flex items-center justify-center font-bold text-4xl ring-4 ring-primary-light/20">
                     {user?.name?.charAt(0)?.toUpperCase() || "U"}
                   </div>
                 )}

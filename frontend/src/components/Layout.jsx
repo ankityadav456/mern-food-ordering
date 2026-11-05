@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import WhatsAppContact from "./WhatsAppContact";
 
 const Layout = () => {
   const location = useLocation();
@@ -18,6 +19,7 @@ const Layout = () => {
         <Outlet />
       </main>
 
+      <WhatsAppContact />
       <Footer />
     </div>
   );

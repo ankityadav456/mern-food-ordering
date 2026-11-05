@@ -8,6 +8,9 @@ import {
 export const showToast = (message, type = "success") => {
   const duration = 3000;
 
+  // Dismiss any existing toasts so only ONE toast displays at a time
+  toast.dismiss();
+
   const icon =
     type === "success" ? (
       <div className="w-[22px] h-[22px] rounded-full bg-[#22c55e] flex items-center justify-center shrink-0 shadow-sm">
@@ -29,7 +32,7 @@ export const showToast = (message, type = "success") => {
         className={`
           relative overflow-hidden
           w-[340px]
-          flex items-center gap-3   /* ✅ FIXED */
+          flex items-center gap-3
           rounded-xl
           px-4 py-3
           shadow-xl
@@ -77,6 +80,6 @@ export const showToast = (message, type = "success") => {
         />
       </div>
     ),
-    { duration }
+    { id: "app-global-toast", duration }
   );
 };

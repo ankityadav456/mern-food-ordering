@@ -22,6 +22,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import Loader from "../components/Loader";
+import { FaWhatsapp } from "react-icons/fa";
 import { showToast } from "../utils/showToast.jsx";
 
 // Standard Real-World Order Steps
@@ -482,12 +483,23 @@ const TrackOrderPage = () => {
               </p>
             </div>
           </div>
-          <Link
-            to="/orders"
-            className="self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 transition-colors"
-          >
-            View Order History
-          </Link>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <a
+              href="https://wa.me/919137580969?text=Hi%20Yumigo!%20I%20need%20help%20tracking%20my%20order."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#25D366] hover:bg-[#20bd5a] text-white transition-all shadow-xs cursor-pointer active:scale-95"
+            >
+              <FaWhatsapp className="text-sm" />
+              <span>WhatsApp Support</span>
+            </a>
+            <Link
+              to="/orders"
+              className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 transition-colors"
+            >
+              History
+            </Link>
+          </div>
         </div>
 
       </div>

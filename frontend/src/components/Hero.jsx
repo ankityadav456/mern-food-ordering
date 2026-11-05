@@ -332,7 +332,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full overflow-hidden bg-[#fdfbf7] dark:bg-[#09090d] text-neutral-900 dark:text-neutral-100 transition-colors duration-500 pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 border-b border-neutral-200/80 dark:border-neutral-850"
+      className="relative w-full overflow-hidden bg-[#fdfbf7] dark:bg-[#09090d] text-neutral-900 dark:text-neutral-100 transition-colors duration-500 pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 border-b border-neutral-200/80 dark:border-[#29292D]"
     >
       {/* Dynamic Ambient Background Glow */}
       <div

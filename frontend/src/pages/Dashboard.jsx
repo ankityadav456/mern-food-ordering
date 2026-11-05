@@ -76,17 +76,17 @@ const Dashboard = () => {
           }`}
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 min-w-0 w-full sm:w-auto">
               {/* Avatar */}
-              <div className="relative">
+              <div className="relative shrink-0">
                 {avatarUrl ? (
                   <img
                     src={avatarUrl}
                     alt={user?.name || "User"}
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover ring-2 ring-primary-light dark:ring-primary-dark ring-offset-2 ring-offset-white dark:ring-offset-[#161619]"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 aspect-square ring-2 ring-primary-light dark:ring-primary-dark ring-offset-2 ring-offset-white dark:ring-offset-[#161619]"
                   />
                 ) : (
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-primary-light/10 text-primary-light dark:bg-primary-dark/15 dark:text-primary-dark flex items-center justify-center font-bold text-2xl ring-2 ring-primary-light/40">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0 aspect-square bg-primary-light/10 text-primary-light dark:bg-primary-dark/15 dark:text-primary-dark flex items-center justify-center font-bold text-2xl ring-2 ring-primary-light/40">
                     {user?.name?.charAt(0)?.toUpperCase() || "U"}
                   </div>
                 )}
@@ -101,21 +101,21 @@ const Dashboard = () => {
               </div>
 
               {/* User Info */}
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+                  <h1 className="text-xl sm:text-2xl font-bold tracking-tight break-words">
                     Welcome back,{" "}
                     <span className="text-primary-light dark:text-primary-dark">
                       {user?.name || "Foodie"}
                     </span>
                   </h1>
                   {user?.isAdmin && (
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-light/10 text-primary-light dark:bg-primary-dark/15 dark:text-primary-dark">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-light/10 text-primary-light dark:bg-primary-dark/15 dark:text-primary-dark shrink-0">
                       Admin
                     </span>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-gray-500 dark:text-neutral-400 mt-0.5">
+                <p className="text-xs sm:text-sm text-gray-500 dark:text-neutral-400 mt-0.5 truncate">
                   {user?.email}
                 </p>
               </div>

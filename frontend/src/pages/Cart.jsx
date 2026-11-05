@@ -150,10 +150,8 @@ const Cart = () => {
         setDiscount(0);
         setAppliedCoupon(null);
         setCoupon("");
-        showToast("Cart cleared", "info");
       } catch (error) {
         console.error("Error clearing cart:", error);
-        showToast("Failed to clear cart", "error");
       }
     }
   };

@@ -293,7 +293,7 @@ const BookTablePage = () => {
           </div>
 
           {/* Headline & Value Proposition */}
-          <div className="max-w-3xl">
+          <div className="max-w-full mx-auto">
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
               Reserve Your Dining Table
             </h1>
@@ -301,18 +301,11 @@ const BookTablePage = () => {
               Book a guaranteed table in advance. Choose between our starlit rooftop terrace, private couple booths, or royal family lounge with zero booking charges.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-2.5 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+            <div className="flex flex-wrap md:justify-end justify-start  items-center gap-3 sm:gap-4 mt-2.5 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
               <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
                 <ShieldCheck size={14} /> Zero Booking Fees
               </span>
               <span className="text-neutral-300 dark:text-neutral-700">•</span>
-              <span className="flex items-center gap-1.5 text-orange-600 dark:text-orange-400">
-                <Clock size={14} /> 0-Minute Wait Guarantee
-              </span>
-              <span className="text-neutral-300 dark:text-neutral-700">•</span>
-              <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
-                <Sparkles size={14} className="text-amber-500" /> Instant Pass
-              </span>
             </div>
           </div>
 

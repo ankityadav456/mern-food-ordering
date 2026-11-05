@@ -139,7 +139,7 @@ const Navbar = () => {
             <img
               src={logo}
               alt="Yumigo Logo"
-              className="h-10 w-10 rounded-full object-cover transition-transform group-hover:scale-105"
+              className="h-12 w-12 shrink-0 aspect-square rounded-full object-contain transition-transform group-hover:scale-105"
             />
             <span className="font-extrabold text-xl tracking-wide bg-gradient-to-r from-primary-light to-amber-500 bg-clip-text text-transparent">
               Yumigo
@@ -155,7 +155,7 @@ const Navbar = () => {
         )}
 
         {/* Right Section: Nav Items, Theme, Cart, Profile */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Desktop Nav Links */}
           <div className="hidden lg:flex items-center gap-1.5 mr-2">
             {navButton("/", <Home size={16} />, "Home")}
@@ -214,20 +214,20 @@ const Navbar = () => {
 
           {/* User Profile / Auth Links */}
           {user ? (
-            <div ref={userMenuRef} className="relative flex items-center">
+            <div ref={userMenuRef} className="relative flex items-center shrink-0">
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
                 aria-label="User Profile"
-                className="w-9 h-9 rounded-full border-2 border-orange-500/80 hover:border-orange-500 transition-all duration-200 cursor-pointer flex items-center justify-center overflow-hidden flex-shrink-0 p-0.5 bg-white dark:bg-[#1a1a22] shadow-sm shadow-orange-500/20"
+                className="w-9 h-9 min-w-9 min-h-9 aspect-square rounded-full border-2 border-orange-500/80 hover:border-orange-500 transition-all duration-200 cursor-pointer flex items-center justify-center overflow-hidden shrink-0 p-0.5 bg-white dark:bg-[#1a1a22] shadow-sm shadow-orange-500/20"
               >
                 {avatarUrl ? (
                   <img
                     src={avatarUrl}
                     alt={user.name}
-                    className="w-full h-full rounded-full object-cover"
+                    className="w-full h-full aspect-square shrink-0 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full rounded-full bg-primary-light/10 text-primary-light flex items-center justify-center font-bold text-xs">
+                  <div className="w-full h-full aspect-square shrink-0 rounded-full bg-primary-light/10 text-primary-light flex items-center justify-center font-bold text-xs">
                     {user.name?.charAt(0)?.toUpperCase() || "U"}
                   </div>
                 )}
@@ -377,7 +377,7 @@ const Navbar = () => {
                   {/* Drawer Header */}
                   <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-neutral-800 shrink-0">
                     <div className="flex items-center gap-2.5">
-                      <img src={logo} alt="Yumigo Logo" className="h-9 w-9 rounded-full object-cover" />
+                      <img src={logo} alt="Yumigo Logo" className="h-9 w-9 shrink-0 aspect-square rounded-full object-cover" />
                       <div>
                         <span className="font-extrabold text-lg bg-gradient-to-r from-primary-light to-amber-500 bg-clip-text text-transparent block leading-tight">
                           Yumigo
@@ -402,9 +402,9 @@ const Navbar = () => {
                   <div className="p-4 border-b border-gray-100 dark:border-neutral-800/70 shrink-0">
                     {user ? (
                       <div className="flex items-center gap-3 p-3 rounded-2xl bg-gray-50 dark:bg-neutral-900/70 border border-gray-100 dark:border-neutral-800">
-                        <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 ring-2 ring-primary-light/40 flex items-center justify-center bg-primary-light/10 text-primary-light font-bold text-sm">
+                        <div className="w-10 h-10 aspect-square rounded-full overflow-hidden shrink-0 ring-2 ring-primary-light/40 flex items-center justify-center bg-primary-light/10 text-primary-light font-bold text-sm">
                           {avatarUrl ? (
-                            <img src={avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                            <img src={avatarUrl} alt={user.name} className="w-full h-full aspect-square shrink-0 object-cover" />
                           ) : (
                             user.name?.charAt(0)?.toUpperCase() || "U"
                           )}

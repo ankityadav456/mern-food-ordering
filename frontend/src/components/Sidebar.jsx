@@ -69,14 +69,13 @@ const Sidebar = ({ isCollapsed, toggleSidebar, isZoomed, isDrawerMode, onNavigat
       <div
         className={`sidebar-header flex items-center justify-between h-16 px-4 border-b ${s.borderColor} sticky top-0 z-10`}
       >
-        <Link to="/" className="flex items-center space-x-2 overflow-hidden" onClick={handleNavClick}>
+        <Link to="/" className="flex items-center overflow-hidden" onClick={handleNavClick}>
           <img
             src={logo}
-            alt="Yumigo Logo"
-            className={`transition-all duration-300 rounded-full 
-              ${isCollapsed ? "h-8 w-8 opacity-0" : "h-10 w-10 opacity-100"}`}
+            alt="Yumigo"
+            className={`transition-all duration-300 object-contain 
+              ${isCollapsed ? "h-8 w-auto opacity-0" : "h-12 w-auto max-w-[140px] opacity-100"}`}
           />
-          {!isCollapsed && <span className={`font-semibold text-lg whitespace-nowrap ${s.goldText}`}>Yumigo</span>}
         </Link>
 
         {!isZoomed && (

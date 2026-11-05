@@ -30,6 +30,10 @@ import {
   ChefHat,
   Plus,
   Minus,
+  CookingPot,
+  Leaf,
+  FlameKindling,
+  BadgeCheck,
 } from 'lucide-react';
 
 // Exact category image assets
@@ -336,28 +340,24 @@ const SIGNATURE_MENU = [
 
 const RESTAURANT_PILLARS = [
   {
-    icon: Utensils,
-    title: 'Cooked Fresh When Ordered',
-    desc: 'No cold reheated food. Every dish is cooked fresh from the tandoor and pans as soon as you order.',
-    badge: '100% Fresh',
+    icon: CookingPot,
+    title: 'Cooked Fresh to Order',
+    desc: 'Every dish goes on the tandoor or pan only after you order. No microwaved trays or pre-cooked batches.',
   },
   {
-    icon: Sparkles,
-    title: 'Real Spices & Pure Desi Ghee',
-    desc: 'We roast and grind whole Indian spices ourselves. Zero chemical food colors, zero preservatives.',
-    badge: 'Pure Taste',
+    icon: Leaf,
+    title: 'Whole Spices & Pure Desi Ghee',
+    desc: 'We roast and stone-grind whole masalas in-house daily. Zero chemical preservatives, zero artificial dyes.',
   },
   {
-    icon: Flame,
-    title: 'Clay Handi & Real Coal Tandoor',
-    desc: 'Authentic clay handis and live charcoal fire give our biryanis and tikkas that signature smoky aroma.',
-    badge: 'Real Flame',
+    icon: FlameKindling,
+    title: 'Clay Handi & Live Charcoal',
+    desc: 'Slow-cooked in sealed earthen clay handis over glowing charcoal embers for authentic smoky depth.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Clean Stainless Steel Kitchen',
-    desc: 'Sanitized kitchen workstations, filtered RO water, and safe food handling you can trust for your family.',
-    badge: 'Clean & Safe',
+    icon: BadgeCheck,
+    title: 'Certified Kitchen Hygiene',
+    desc: 'FSSAI-certified kitchen with RO water purification, daily sanitization routines, and strict cold-chain safety.',
   },
 ];
 
@@ -591,7 +591,7 @@ function FeaturedSignatureMenu() {
   };
 
   return (
-    <section className="py-14 sm:py-20 bg-neutral-50 dark:bg-[#111116] border-y border-neutral-200/80 dark:border-neutral-850 transition-colors duration-300">
+    <section className="py-14 sm:py-20 bg-neutral-50 dark:bg-[#111116] border-b border-neutral-200/80 dark:border-[#29292D] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Title & Subtitle */}
@@ -678,11 +678,18 @@ function FeaturedSignatureMenu() {
                     onClick={() => navigate(`/food/${id}`)}
                     className="rounded-2xl overflow-hidden bg-white dark:bg-[#15151c] border border-neutral-200/90 dark:border-neutral-800 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group cursor-pointer active:scale-[0.99]"
                   >
-                    {/* Card Header & Photo - Frosted ambient dish stage */}
-                    <div className="relative w-full h-32 sm:h-40 overflow-hidden rounded-t-2xl bg-gradient-to-b from-neutral-100/80 to-neutral-100/40 dark:from-[#161622] dark:to-[#111118] flex items-center justify-center p-2 sm:p-3 border-b border-neutral-100 dark:border-neutral-800/80">
+                    {/* Card Header & Photo - Frosted ambient dish stage with subtle bottom light in dark mode */}
+                    <div className="relative w-full h-32 sm:h-40 overflow-hidden rounded-t-2xl bg-gray-100 dark:bg-[#15151c] flex items-center justify-center p-2 sm:p-3 border-b border-neutral-100 dark:border-neutral-800/80">
                       
-                      {/* Ambient dish soft glow */}
-                      <div className="absolute w-20 sm:w-24 h-20 sm:h-24 rounded-full bg-orange-500/10 dark:bg-orange-500/15 blur-2xl pointer-events-none" />
+                      {/* Dark Mode Subtle Bottom Light Effect (positioned at bottom only, not full container) */}
+                      <div
+                        className="absolute inset-x-0 bottom-0 h-20 sm:h-24 pointer-events-none hidden dark:block"
+                        style={{
+                          background:
+                            "radial-gradient(ellipse 90% 70% at 50% 100%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 60%, transparent 100%)",
+                        }}
+                      />
+                      <div className="absolute inset-x-0 bottom-0 h-14 sm:h-16 pointer-events-none hidden dark:block bg-gradient-to-t from-white/[0.06] to-transparent" />
 
                       <img
                         src={dish.image}
@@ -690,6 +697,9 @@ function FeaturedSignatureMenu() {
                         loading="lazy"
                         className="relative z-10 max-h-full max-w-full object-contain filter drop-shadow-md group-hover:scale-105 active:scale-95 transition-transform duration-300 pointer-events-none select-none"
                       />
+
+                      {/* Soft bottom background gradient overlay for light mode */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent dark:hidden pointer-events-none" />
 
                       {/* Like button (Top Right) with blurry transparent glass */}
                       <button
@@ -781,33 +791,33 @@ function FeaturedSignatureMenu() {
 
                         {/* Dynamic Cart Quantity or Add Button */}
                         {quantity > 0 ? (
-                          <div className="flex items-center bg-orange-600 dark:bg-orange-500 text-white rounded-xl shadow-xs p-0.5 shrink-0">
+                          <div className="inline-flex items-center h-8 bg-orange-600 text-white rounded-lg p-0.5 shadow-xs shrink-0 select-none">
                             <button
                               onClick={() => handleDecrease(dish)}
-                              className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded-lg hover:bg-black/20 transition-colors cursor-pointer active:scale-95"
+                              className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-orange-700 active:bg-orange-800 transition-colors cursor-pointer"
                               aria-label="Decrease quantity"
                             >
-                              <Minus className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                              <Minus className="w-3.5 h-3.5 stroke-[2.25]" />
                             </button>
-                            <span className="w-5 sm:w-6 text-center text-[11px] sm:text-xs font-black select-none">
+                            <span className="min-w-6 px-1 text-center text-xs font-bold text-white select-none">
                               {quantity}
                             </span>
                             <button
                               onClick={() => handleIncrease(dish)}
-                              className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded-lg hover:bg-black/20 transition-colors cursor-pointer active:scale-95"
+                              className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-orange-700 active:bg-orange-800 transition-colors cursor-pointer"
                               aria-label="Increase quantity"
                             >
-                              <Plus className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                              <Plus className="w-3.5 h-3.5 stroke-[2.25]" />
                             </button>
                           </div>
                         ) : (
                           <button
                             onClick={() => handleAddToCart(dish)}
-                            className="px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-[11px] sm:text-xs text-white bg-primary-light dark:bg-primary-dark hover:opacity-95 transition-all flex items-center justify-center gap-1 shadow-xs active:scale-95 cursor-pointer shrink-0"
+                            className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg font-semibold text-xs text-white bg-orange-600 hover:bg-orange-700 active:bg-orange-800 transition-colors shadow-xs active:scale-[0.98] cursor-pointer shrink-0"
                           >
-                            <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                            <span className="hidden min-[420px]:inline">Add To Order</span>
-                            <span className="min-[420px]:hidden">Add</span>
+                            <Plus className="w-3.5 h-3.5 stroke-[2.25]" />
+                            <span className="hidden min-[480px]:inline">Add to Cart</span>
+                            <span className="min-[480px]:hidden">Add</span>
                           </button>
                         )}
                       </div>
@@ -965,20 +975,20 @@ function ReservationBanner() {
   };
 
   return (
-    <section className="py-12 sm:py-16 bg-[#0f0f12] text-white">
+    <section className="py-12 sm:py-16 bg-neutral-50 dark:bg-[#0c0c0e] border-y border-neutral-200 dark:border-neutral-800 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#17171c] border border-neutral-800 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl">
+        <div className="bg-white dark:bg-[#15151c] border border-neutral-200/90 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xs">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
             
             {/* Left: Heading & Description */}
             <div className="max-w-xl">
-              <span className="text-[11px] font-bold tracking-widest uppercase text-orange-500 block mb-1">
+              <span className="text-[11px] font-bold tracking-widest uppercase text-orange-600 dark:text-orange-500 block mb-1">
                 Family & Friends Dining
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
                 Book A Table For Dine-In
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-400 mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
                 Coming with family or friends? Book your table in advance so your seats are ready when you arrive. Zero booking charges.
               </p>
             </div>
@@ -986,22 +996,22 @@ function ReservationBanner() {
             {/* Right: Clean, spacious horizontal reservation bar */}
             <form
               onSubmit={handleBookTable}
-              className="bg-[#1f1f26] border border-neutral-750/70 p-3 sm:p-3.5 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5 sm:gap-3 shrink-0"
+              className="bg-neutral-50 dark:bg-[#1e1e26] border border-neutral-200 dark:border-neutral-700/80 p-3 sm:p-3.5 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5 sm:gap-3 shrink-0"
             >
               {/* Date */}
               <div className="min-w-[110px]">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1 px-0.5">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1 px-0.5">
                   Date
                 </label>
                 <div className="relative">
                   <select
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full bg-[#272732] hover:bg-[#2d2d3a] text-xs font-semibold rounded-xl px-3 py-2.5 border border-neutral-700/80 text-white focus:outline-none focus:border-orange-500 cursor-pointer transition appearance-none pr-7"
+                    className="w-full bg-white dark:bg-[#272732] hover:bg-neutral-100/60 dark:hover:bg-[#2d2d3a] text-xs font-semibold rounded-lg px-3 py-2.5 border border-neutral-300 dark:border-neutral-700/80 text-neutral-800 dark:text-white focus:outline-none focus:border-orange-500 cursor-pointer transition appearance-none pr-7"
                   >
-                    <option className="bg-[#1f1f26] text-white" value="Today">Today</option>
-                    <option className="bg-[#1f1f26] text-white" value="Tomorrow">Tomorrow</option>
-                    <option className="bg-[#1f1f26] text-white" value="This Weekend">This Weekend</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="Today">Today</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="Tomorrow">Tomorrow</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="This Weekend">This Weekend</option>
                   </select>
                   <ChevronRight size={13} className="absolute right-2.5 top-3 text-neutral-400 rotate-90 pointer-events-none" />
                 </div>
@@ -1009,20 +1019,20 @@ function ReservationBanner() {
 
               {/* Party Size */}
               <div className="min-w-[115px]">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1 px-0.5">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1 px-0.5">
                   Party Size
                 </label>
                 <div className="relative">
                   <select
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
-                    className="w-full bg-[#272732] hover:bg-[#2d2d3a] text-xs font-semibold rounded-xl px-3 py-2.5 border border-neutral-700/80 text-white focus:outline-none focus:border-orange-500 cursor-pointer transition appearance-none pr-7"
+                    className="w-full bg-white dark:bg-[#272732] hover:bg-neutral-100/60 dark:hover:bg-[#2d2d3a] text-xs font-semibold rounded-lg px-3 py-2.5 border border-neutral-300 dark:border-neutral-700/80 text-neutral-800 dark:text-white focus:outline-none focus:border-orange-500 cursor-pointer transition appearance-none pr-7"
                   >
-                    <option className="bg-[#1f1f26] text-white" value="1 Guest">1 Guest</option>
-                    <option className="bg-[#1f1f26] text-white" value="2 Guests">2 Guests</option>
-                    <option className="bg-[#1f1f26] text-white" value="4 Guests">4 Guests</option>
-                    <option className="bg-[#1f1f26] text-white" value="6 Guests">6 Guests</option>
-                    <option className="bg-[#1f1f26] text-white" value="8+ Guests">8+ Guests</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="1 Guest">1 Guest</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="2 Guests">2 Guests</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="4 Guests">4 Guests</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="6 Guests">6 Guests</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="8+ Guests">8+ Guests</option>
                   </select>
                   <ChevronRight size={13} className="absolute right-2.5 top-3 text-neutral-400 rotate-90 pointer-events-none" />
                 </div>
@@ -1030,22 +1040,22 @@ function ReservationBanner() {
 
               {/* Time */}
               <div className="min-w-[110px]">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1 px-0.5">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1 px-0.5">
                   Time
                 </label>
                 <div className="relative">
                   <select
                     value={timeSlot}
                     onChange={(e) => setTimeSlot(e.target.value)}
-                    className="w-full bg-[#272732] hover:bg-[#2d2d3a] text-xs font-semibold rounded-xl px-3 py-2.5 border border-neutral-700/80 text-white focus:outline-none focus:border-orange-500 cursor-pointer transition appearance-none pr-7"
+                    className="w-full bg-white dark:bg-[#272732] hover:bg-neutral-100/60 dark:hover:bg-[#2d2d3a] text-xs font-semibold rounded-lg px-3 py-2.5 border border-neutral-300 dark:border-neutral-700/80 text-neutral-800 dark:text-white focus:outline-none focus:border-orange-500 cursor-pointer transition appearance-none pr-7"
                   >
-                    <option className="bg-[#1f1f26] text-white" value="01:00 PM">01:00 PM</option>
-                    <option className="bg-[#1f1f26] text-white" value="02:30 PM">02:30 PM</option>
-                    <option className="bg-[#1f1f26] text-white" value="07:00 PM">07:00 PM</option>
-                    <option className="bg-[#1f1f26] text-white" value="07:30 PM">07:30 PM</option>
-                    <option className="bg-[#1f1f26] text-white" value="08:00 PM">08:00 PM</option>
-                    <option className="bg-[#1f1f26] text-white" value="08:30 PM">08:30 PM</option>
-                    <option className="bg-[#1f1f26] text-white" value="09:00 PM">09:00 PM</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="01:00 PM">01:00 PM</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="02:30 PM">02:30 PM</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="07:00 PM">07:00 PM</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="07:30 PM">07:30 PM</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="08:00 PM">08:00 PM</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="08:30 PM">08:30 PM</option>
+                    <option className="bg-white dark:bg-[#1f1f26] text-neutral-800 dark:text-white" value="09:00 PM">09:00 PM</option>
                   </select>
                   <ChevronRight size={13} className="absolute right-2.5 top-3 text-neutral-400 rotate-90 pointer-events-none" />
                 </div>
@@ -1054,10 +1064,10 @@ function ReservationBanner() {
               {/* Book Table Button */}
               <button
                 type="submit"
-                className={`h-[38px] px-5 rounded-xl font-bold text-xs sm:text-sm text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0 shadow-sm ${
+                className={`h-[38px] px-5 rounded-lg font-bold text-xs sm:text-sm text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0 shadow-xs ${
                   booked
                     ? 'bg-emerald-600'
-                    : 'bg-orange-600 hover:bg-orange-500 active:scale-95'
+                    : 'bg-orange-600 hover:bg-orange-700 active:scale-95'
                 }`}
               >
                 {booked ? <Check className="w-4 h-4 shrink-0" /> : <Calendar className="w-4 h-4 shrink-0" />}
@@ -1075,38 +1085,40 @@ function ReservationBanner() {
 // 5. Kitchen Standards & Restaurant Pillars
 function KitchenPillars() {
   return (
-    <section className="py-14 sm:py-20 bg-neutral-50 dark:bg-[#111116] border-b border-neutral-200/80 dark:border-neutral-850 transition-colors duration-300">
+    <section className="py-16 sm:py-24 bg-neutral-50 dark:bg-[#0b0b0f] border-b border-neutral-200 dark:border-neutral-800 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <span className="text-xs font-bold tracking-widest uppercase text-orange-600 dark:text-orange-500">
-            What We Stand For
+        {/* Section Header */}
+        <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
+          <span className="text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-500">
+            Kitchen Standards
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-neutral-900 dark:text-white tracking-tight mt-1">
-            Simple Promise: Clean, Fresh & Tasty
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight mt-2">
+            Real Food, Cooked the Right Way
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-            Good food made with honest cooking, pure spices, and real kitchen care.
+          <p className="mt-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            No frozen bases, no artificial colors, no shortcuts. Just honest recipes slow-cooked over live charcoal.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {/* Humanized Architectural Grid (1px Hairline Dividers) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-neutral-200 dark:bg-neutral-800/80 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800/80 shadow-xs">
           {RESTAURANT_PILLARS.map((pillar, i) => (
             <div
               key={i}
-              className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#15151c] border border-neutral-200/90 dark:border-neutral-800 hover:border-orange-500/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+              className="bg-white dark:bg-[#121217] p-6 sm:p-7 flex flex-col justify-between hover:bg-neutral-50/80 dark:hover:bg-[#16161d] transition-colors duration-200 group"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center">
-                    <pillar.icon className="w-5 h-5" />
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 border border-orange-200/60 dark:border-orange-900/40 flex items-center justify-center">
+                    <pillar.icon className="w-5 h-5 stroke-[1.75]" />
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 px-2.5 py-0.5 rounded-full bg-orange-500/10">
-                    {pillar.badge}
+                  <span className="font-mono text-xs font-semibold text-neutral-400 dark:text-neutral-600 group-hover:text-orange-500 transition-colors">
+                    0{i + 1}
                   </span>
                 </div>
 
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white mb-1.5">
+                <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white mb-2 leading-snug">
                   {pillar.title}
                 </h3>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -1166,7 +1178,7 @@ function GuestReviews() {
                 <img
                   src={review.avatar}
                   alt={review.name}
-                  className="w-10 h-10 rounded-full object-cover border border-neutral-200 dark:border-neutral-700"
+                  className="w-10 h-10 rounded-full object-cover shrink-0 aspect-square border border-neutral-200 dark:border-neutral-700"
                 />
                 <div>
                   <h4 className="text-xs font-bold text-neutral-900 dark:text-white">

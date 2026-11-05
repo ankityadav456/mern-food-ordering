@@ -226,12 +226,25 @@ const WishlistPage = () => {
                     }`}
                   >
                     {/* Image Header */}
-                    <div className="relative w-full h-48 sm:h-52 overflow-hidden rounded-t-3xl bg-neutral-100 dark:bg-neutral-900/60 flex items-center justify-center p-3 border-b border-neutral-100 dark:border-neutral-800/80">
+                    <div className="relative w-full h-48 sm:h-52 overflow-hidden rounded-t-3xl bg-neutral-100 dark:bg-[#15151c] flex items-center justify-center p-3 border-b border-neutral-100 dark:border-neutral-800/80">
+                      {/* Dark Mode Subtle Bottom Light Effect (positioned at bottom only, not full container) */}
+                      <div
+                        className="absolute inset-x-0 bottom-0 h-24 sm:h-28 pointer-events-none hidden dark:block"
+                        style={{
+                          background:
+                            "radial-gradient(ellipse 90% 70% at 50% 100%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 60%, transparent 100%)",
+                        }}
+                      />
+                      <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 pointer-events-none hidden dark:block bg-gradient-to-t from-white/[0.06] to-transparent" />
+
+                      {/* Soft bottom background gradient overlay for light mode */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent dark:hidden pointer-events-none" />
+
                       <img
                         src={dish.image}
                         alt={dish.name}
                         loading="lazy"
-                        className="max-h-full max-w-full object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-300 pointer-events-none select-none"
+                        className="relative z-10 max-h-full max-w-full object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-300 pointer-events-none select-none"
                       />
 
                       {/* Category Tag (Top Left) */}

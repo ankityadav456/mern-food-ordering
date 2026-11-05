@@ -179,14 +179,8 @@ const AuthModal = () => {
             <div className="p-7 sm:p-9 md:p-10 flex flex-col justify-between h-full overflow-y-auto">
               <div>
                 {/* Mobile Banner Header (when left image is hidden on small screens) */}
-                <div className="flex md:hidden items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 p-1.5 border border-orange-200/60 dark:border-orange-500/20 shadow-xs flex items-center justify-center">
-                    <img src={logo} alt="Yumigo" className="w-full h-full object-contain" />
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-lg leading-tight">Yumigo</h3>
-                    <p className="text-[11px] text-gray-400">Good Food Brings People Together</p>
-                  </div>
+                <div className="flex md:hidden items-center mb-4">
+                  <img src={logo} alt="Yumigo" className="h-12 w-auto max-w-[160px] object-contain" />
                 </div>
 
                 {/* Title & Badge with fixed min-height so text difference does not shift layout */}
