@@ -190,7 +190,7 @@ const BookTablePage = () => {
       if (res.data?.success) {
         const saved = res.data.reservation;
         setConfirmedBooking(saved);
-        toast.success("Table reserved successfully! 🎉");
+        toast.success("Table reserved successfully!");
         const local = JSON.parse(localStorage.getItem("yumigo_reservations") || "[]");
         localStorage.setItem(
           "yumigo_reservations",
@@ -209,7 +209,7 @@ const BookTablePage = () => {
       const local = JSON.parse(localStorage.getItem("yumigo_reservations") || "[]");
       localStorage.setItem("yumigo_reservations", JSON.stringify([localBooking, ...local]));
       setConfirmedBooking(localBooking);
-      toast.success("Table reserved successfully! 🎉");
+      toast.success("Table reserved successfully!");
     } finally {
       setSubmitting(false);
     }

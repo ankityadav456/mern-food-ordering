@@ -1,133 +1,187 @@
+import React from "react";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
-import Swal from "sweetalert2";
+import { useNavigate, Link } from "react-router-dom";
 import {
-  ClipboardList,
-  Users,
   Utensils,
-  LayoutDashboard,
+  Users,
+  ClipboardList,
   ShieldAlert,
+  ArrowRight,
+  ShieldCheck,
+  ChevronRight,
+  Store,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useTheme } from "../context/ThemeContext";
 
 export default function AdminDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   if (!user?.isAdmin) {
     return (
-      <div className="flex flex-col items-center justify-center h-screen bg-background-light dark:bg-background-dark text-center">
-        <ShieldAlert size={52} className="text-red-500 mb-4" />
-        <h2 className="text-2xl font-semibold text-red-500">
-          Access Denied
+      <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
+        <div className="w-16 h-16 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mb-4">
+          <ShieldAlert size={36} />
+        </div>
+        <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">
+          Admin Access Required
         </h2>
-        <p className="text-sm text-text-light/60 dark:text-text-dark/60 mt-2">
-          Admin privileges required
+        <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-sm">
+          You need verified administrator credentials to view this portal.
         </p>
+        <Link
+          to="/dashboard"
+          className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-light hover:bg-primary-dark text-white text-xs font-semibold shadow-sm transition-all"
+        >
+          <span>Return to User Dashboard</span>
+          <ArrowRight size={14} />
+        </Link>
       </div>
     );
   }
 
-  const showComingSoon = (isDark) => {
-  Swal.fire({
-  title: "Coming Soon",
-  text: "This feature is under development.",
-  icon: "info",
-  showClass: {
-    popup: "animate__animated animate__fadeInUp",
-  },
-  hideClass: {
-    popup: "animate__animated animate__fadeOutDown",
-  },
-  confirmButtonText: "Got it",
-  background: isDark ? "#1E1E1E" : "#FFFFFF",
-  color: isDark ? "#FFFFFF" : "#121212",
-  confirmButtonColor: "#FF5722",
-});
-
-};
-
-  const cards = [
+  const managementSections = [
     {
-      title: "Manage Food Items",
-      description: "Create, edit and organize menu items.",
+      title: "Menu & Food Catalog",
+      description:
+        "Create new dishes, modify prices, update categories, and manage live availability.",
       icon: Utensils,
-      action: () => navigate("/food-management"),
+      path: "/food-management",
+      badge: "Menu Control",
+      accent: "text-orange-500 bg-orange-500/10 border-orange-500/20",
     },
     {
-      title: "Manage Users",
-      description: "View and control user accounts.",
+      title: "User Management",
+      description:
+        "Manage registered foodies, toggle administrative roles, and inspect active customer profiles.",
       icon: Users,
-      action: () => navigate("/users"),
+      path: "/users",
+      badge: "Access & Roles",
+      accent: "text-blue-500 bg-blue-500/10 border-blue-500/20",
     },
     {
-      title: "All Orders",
-      description: "Track, update and fulfill orders.",
+      title: "Order Fulfillment",
+      description:
+        "Review customer orders, track payment statuses, and monitor kitchen dispatch workflows.",
       icon: ClipboardList,
-      action: () => showComingSoon(
-  document.documentElement.classList.contains("dark")
-),
+      path: "/orders",
+      badge: "Live Orders",
+      accent: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
     },
   ];
 
   return (
-    <div className="min-h-screen px-6 py-10 max-w-7xl mx-auto">
-      <motion.h1
-        initial={{ opacity: 0, y: -25 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="mb-12 flex items-center justify-center gap-3 text-3xl md:text-4xl font-bold text-primary"
-      >
-        <LayoutDashboard size={34} />
-        Admin Dashboard
-      </motion.h1>
+    <div
+      className={`min-h-screen pb-20 pt-4 px-4 sm:px-6 lg:px-8 transition-colors ${
+        isDark ? "bg-[#0f0f11] text-neutral-100" : "bg-[#f8f9fa] text-neutral-900"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
+        {/* Header Breadcrumb & Status */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1">
+              <Link to="/dashboard" className="hover:text-primary-light transition">
+                Dashboard
+              </Link>
+              <span>/</span>
+              <span className="text-neutral-900 dark:text-white font-semibold">
+                Admin Console
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Administration Console
+              </h1>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Active Admin Session</span>
+              </span>
+            </div>
+          </div>
 
-      {/* ---------- CARDS ---------- */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {cards.map((card, index) => {
-          const Icon = card.icon;
-
-          return (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.12, duration: 0.5 }}
-              whileHover={{ y: -6 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={card.action}
-              className="
-                relative cursor-pointer rounded-3xl p-6
-                bg-white/70 dark:bg-[#1E1E1E]/80
-                backdrop-blur-xl
-                border border-black/5 dark:border-white/10
-                shadow-[0_10px_30px_rgba(0,0,0,0.08)]
-                dark:shadow-[0_10px_30px_rgba(0,0,0,0.5)]
-                group transition-all
-              "
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/menu"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 transition-colors"
             >
-              {/* Gradient Ring */}
-              <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500 bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 pointer-events-none" />
+              <Store size={14} />
+              <span>Customer Storefront</span>
+            </Link>
+          </div>
+        </div>
 
-              {/* Icon */}
-              <div className="relative z-10 flex justify-center mb-5">
-                <div className="p-4 rounded-2xl bg-primary/10 text-primary">
-                  <Icon size={36} />
+        {/* Management Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {managementSections.map((sec, idx) => {
+            const Icon = sec.icon;
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.08, duration: 0.35 }}
+                onClick={() => navigate(sec.path)}
+                className={`p-6 rounded-3xl border flex flex-col justify-between transition-all duration-200 cursor-pointer group hover:-translate-y-1 hover:shadow-lg hover:border-primary-light/40 ${
+                  isDark
+                    ? "bg-[#161619] border-neutral-800"
+                    : "bg-white border-neutral-200/90 shadow-xs"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105 ${sec.accent}`}
+                    >
+                      <Icon size={24} />
+                    </div>
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400">
+                      {sec.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base font-bold text-neutral-900 dark:text-white group-hover:text-primary-light dark:group-hover:text-primary-dark transition-colors">
+                    {sec.title}
+                  </h3>
+
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed">
+                    {sec.description}
+                  </p>
                 </div>
-              </div>
 
-              {/* Title */}
-              <h2 className="relative z-10 text-lg font-semibold text-center mb-2 group-hover:text-primary transition">
-                {card.title}
-              </h2>
+                <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs font-semibold text-primary-light dark:text-primary-dark">
+                  <span>Open workspace</span>
+                  <ChevronRight
+                    size={15}
+                    className="group-hover:translate-x-1 transition-transform"
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
 
-              {/* Description */}
-              <p className="relative z-10 text-sm text-center text-text-light/70 dark:text-text-dark/70">
-                {card.description}
-              </p>
-            </motion.div>
-          );
-        })}
+        {/* Operational Security & System State */}
+        <div
+          className={`p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ${
+            isDark
+              ? "bg-[#161619] border-neutral-800 text-neutral-400"
+              : "bg-white border-neutral-200/90 text-neutral-600 shadow-xs"
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            <ShieldCheck size={16} className="text-emerald-500 shrink-0" />
+            <span>
+              All administrative actions are logged with authenticated session token &bull; Yumigo Cloud
+            </span>
+          </div>
+          <span className="text-[11px] text-neutral-400">
+            Signed in as <strong className="text-neutral-800 dark:text-neutral-200">{user?.email}</strong>
+          </span>
+        </div>
       </div>
     </div>
   );

@@ -118,12 +118,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 rounded-b-2xl sm:rounded-b-3xl backdrop-blur-2xl backdrop-saturate-150 border-b ${
-        scrolled
-          ? "bg-[#fdfbf7]/85 dark:bg-[#09090d]/85 border-neutral-200/80 dark:border-white/[0.1] shadow-lg shadow-black/[0.04] dark:shadow-black/40"
-          : "bg-[#fdfbf7]/60 dark:bg-[#09090d]/65 border-neutral-200/50 dark:border-white/[0.06] shadow-sm shadow-black/[0.02] dark:shadow-black/20"
-      }`}
-    >
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 rounded-b-2xl sm:rounded-b-3xl backdrop-blur-2xl backdrop-saturate-150`}>
       <div className="w-full max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-2.5 gap-4">
         {/* Left Section: Mobile Menu Button + Logo */}
         <div className="flex items-center gap-3 flex-shrink-0">

@@ -963,7 +963,7 @@ function ReservationBanner() {
     e.preventDefault();
     setBooked(true);
     toast.success(`Table reserved for ${guests} at ${timeSlot}!`, {
-      icon: '🍽️',
+      icon: '',
       duration: 3000,
     });
     setTimeout(() => {

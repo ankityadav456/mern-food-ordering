@@ -343,7 +343,7 @@ export default function Hero() {
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[950px] h-[550px] sm:h-[800px] rounded-full blur-[130px] pointer-events-none transition-all duration-700 ease-out"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center">
+      <div className="relative z-10 max-w-6xl py-3 lg:py-0 mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center">
         
         {/* ================= 1. CENTERED EDITORIAL HEADLINE ================= */}
         <div className="w-full text-center flex flex-col items-center mb-6 sm:mb-8">

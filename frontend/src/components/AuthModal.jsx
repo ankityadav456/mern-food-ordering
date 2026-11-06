@@ -143,7 +143,7 @@ const AuthModal = () => {
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: "spring", duration: 0.4, bounce: 0.1 }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-4xl rounded-[28px] overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.6)] border my-auto grid grid-cols-1 md:grid-cols-2 md:h-[620px] transition-colors ${
+            className={`relative w-full max-w-4xl rounded-[28px] overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.6)] my-auto grid grid-cols-1 md:grid-cols-2 md:h-[620px] transition-colors ${
               isDark
                 ? "bg-[#141417] border-neutral-800 text-white shadow-black/80"
                 : "bg-white border-neutral-100 text-gray-900"
